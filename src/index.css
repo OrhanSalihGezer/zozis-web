@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .story-art,
+  .story-chapter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+.story-stage {
+  isolation: isolate;
+}
+
+.story-art {
+  animation: story-arrive 700ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+.story-chapter {
+  opacity: .5;
+  transform: translateY(12px);
+}
+
+.story-chapter.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes story-arrive {
+  from { opacity: 0; transform: translateY(18px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

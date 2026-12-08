@@ -1,5 +1,17 @@
 # React + Vite
 
+## Vercel ve Firebase
+
+- Vercel Root Directory: `frontend`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Firebase Authentication içinde Email/Password sağlayıcısını aç.
+- Firebase Authentication > Settings > Authorized domains içine Vercel alan adını ekle.
+- `firestore.rules` kurallarını kullandığın `ai-studio-ce75f3e8-8260-438e-a3ad-7233f286c275` Firestore veritabanına yayımla.
+- Notlar `users/{uid}/app/notes` belgesinde; eski tarayıcı notları bulut belgesi boşsa ilk girişte aktarılır.
+- Ana sayfadaki Windows uygulama düğmesi GitHub Releases içindeki en yeni `.exe` dosyasını `/api/latest-exe` üzerinden bulur; bağlantı bir saat önbellekte kalır.
+- `/download` sayfası ziyaretçinin işletim sistemini algılar; Windows indirmesi hazır, macOS ve Linux indirmeleri beklemede.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

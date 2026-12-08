@@ -3,11 +3,11 @@ import {
   FaHeart,
   FaRoute,
   FaGithub,
-  FaTwitter,
   FaInstagram,
   FaEnvelope,
 } from "react-icons/fa";
 import Logo from "./Logo";
+import { t } from "../../i18n";
 
 const Footer = () => {
   return (
@@ -19,8 +19,7 @@ const Footer = () => {
             <Logo />
           </Link>
           <p className="text-slate-700 font-medium max-w-sm leading-relaxed">
-            Düzensiz notlar arasında kaybolmaya son. Zozis ile notlarını
-            hedeflerine giden interaktif bir öğrenme yoluna dönüştür!
+            {t("footer.description")}
           </p>
           <div className="flex items-center gap-3 pt-2">
             <a
@@ -31,14 +30,7 @@ const Footer = () => {
             >
               <FaGithub className="text-xl" />
             </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2.5 bg-emerald-100 hover:bg-emerald-300 border-2 border-slate-900 rounded-xl shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-slate-900"
-            >
-              <FaTwitter className="text-xl" />
-            </a>
+
             <a
               href="https://instagram.com"
               target="_blank"
@@ -53,12 +45,12 @@ const Footer = () => {
         {/* HIZLI BAĞLANTILAR */}
         <div>
           <h3 className="font-black text-slate-900 text-lg mb-4 underline decoration-emerald-500 decoration-4 underline-offset-4">
-            Hızlı Menü
+            {t("footer.quick")}
           </h3>
           <ul className="space-y-2 font-bold text-slate-800">
             <li>
               <Link to="/" className="hover:text-emerald-800 transition-colors">
-                Ana Sayfa
+                {t("footer.home")}
               </Link>
             </li>
             <li>
@@ -67,7 +59,7 @@ const Footer = () => {
                 className="hover:text-emerald-800 transition-colors inline-flex items-center gap-1.5"
               >
                 <FaRoute className="text-emerald-800" />
-                <span>Not Yolu</span>
+                <span>{t("nav.notes")}</span>
               </Link>
             </li>
             <li>
@@ -75,7 +67,7 @@ const Footer = () => {
                 to="/login"
                 className="hover:text-emerald-800 transition-colors"
               >
-                Giriş Yap
+                {t("nav.login")}
               </Link>
             </li>
             <li>
@@ -83,7 +75,7 @@ const Footer = () => {
                 to="/register"
                 className="hover:text-emerald-800 transition-colors"
               >
-                Kayıt Ol
+                {t("nav.register")}
               </Link>
             </li>
           </ul>
@@ -92,10 +84,10 @@ const Footer = () => {
         {/* BÜLTEN ABONELİĞİ */}
         <div>
           <h3 className="font-black text-slate-900 text-lg mb-4 underline decoration-emerald-500 decoration-4 underline-offset-4">
-            Bültene Katıl
+            {t("footer.join")}
           </h3>
           <p className="text-sm text-slate-700 font-medium mb-3">
-            Yeni özelliklerden ve not haritalarından haberdar ol.
+            {t("footer.news")}
           </p>
           <form
             onSubmit={(e) => e.preventDefault()}
@@ -103,14 +95,14 @@ const Footer = () => {
           >
             <input
               type="email"
-              placeholder="E-posta adresin..."
+              placeholder={t("footer.email")}
               className="w-full bg-emerald-50 text-slate-900 placeholder-slate-500 font-medium px-3 py-2 rounded-xl border-2 border-slate-900 focus:outline-none focus:bg-white text-sm"
             />
             <button
               type="submit"
               className="flex items-center justify-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-bold py-2 px-4 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-sm"
             >
-              <FaEnvelope /> Abone Ol
+              <FaEnvelope /> {t("footer.subscribe")}
             </button>
           </form>
         </div>
@@ -118,9 +110,9 @@ const Footer = () => {
 
       {/* ALT ŞERİT */}
       <div className="max-w-6xl mx-auto border-t-2 border-slate-900/20 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm font-semibold text-slate-800">
-        <p>© {new Date().getFullYear()} Zozis. Tüm hakları saklıdır.</p>
+        <p>© {new Date().getFullYear()} Zozis. {t("footer.rights")}</p>
         <p className="flex items-center gap-1.5">
-          Sevgi ile tasarlandı{" "}
+          {t("footer.made")}{" "}
           <FaHeart className="text-red-500 animate-pulse" />
         </p>
       </div>
